@@ -14,14 +14,14 @@ from PySide6 import QtCore, QtWidgets, QtGui
 
 LAUNCHER_VERSION = "1.0.0"
 
-BASE_URL_WIN = "https://github.com/acierto-incomodo/panicore/releases/latest/download/Build.zip"
-BUILD_URL_LINUX = "https://github.com/acierto-incomodo/panicore/releases/latest/download/Build.zip"
-VERSION_URL = "https://github.com/acierto-incomodo/panicore/releases/latest/download/version.txt"
-RELEASE_NOTES_URL = "https://github.com/acierto-incomodo/panicore/releases/latest/download/ReleaseNotes.txt"
-URL_7ZR = "https://github.com/acierto-incomodo/panicore/releases/latest/download/7zr.exe"
+BASE_URL_WIN = "https://github.com/acierto-incomodo/side-effects-game/releases/latest/download/Build.zip"
+BUILD_URL_LINUX = "https://github.com/acierto-incomodo/side-effects-game/releases/latest/download/Build.zip"
+VERSION_URL = "https://github.com/acierto-incomodo/side-effects-game/releases/latest/download/version.txt"
+RELEASE_NOTES_URL = "https://github.com/acierto-incomodo/side-effects-game/releases/latest/download/ReleaseNotes.txt"
+URL_7ZR = "https://github.com/acierto-incomodo/side-effects-game/releases/latest/download/7zr.exe"
 
-EXE_NAME_WIN   = "Build/Panicore.exe"
-EXE_NAME_LINUX = "Build/Panicore.exe"
+EXE_NAME_WIN   = "Build/Side Effects.exe"
+EXE_NAME_LINUX = "Build/Side Effects.exe"
 
 DOWNLOAD_DIR = Path.cwd() / "downloads"
 GAME_DIR     = Path.cwd() / "game"
@@ -84,7 +84,7 @@ class LauncherWindow(QtWidgets.QWidget):
 
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Panicore - Launcher")
+        self.setWindowTitle("Side Effects - Launcher")
         self.setMinimumSize(520, 420)
         self.setMaximumSize(520, 420)
         self.setWindowIcon(QtGui.QIcon.fromTheme("applications-games"))
@@ -98,7 +98,7 @@ class LauncherWindow(QtWidgets.QWidget):
     def setup_ui(self):
         layout = QtWidgets.QVBoxLayout(self)
 
-        title = QtWidgets.QLabel("Panicore")
+        title = QtWidgets.QLabel("Side Effects")
         title.setAlignment(QtCore.Qt.AlignCenter)
         title.setStyleSheet("font-size:22px; font-weight:bold;")
         layout.addWidget(title)
@@ -296,7 +296,7 @@ class LauncherWindow(QtWidgets.QWidget):
                 download_file(URL_7ZR, p_7zr, progress_cb)
 
                 # 2. Descargar partes .001 a .012
-                total_parts = 12
+                total_parts = 1
                 for i in range(1, total_parts + 1):
                     ext = f".{i:03d}"
                     url = f"{BASE_URL_WIN}{ext}"

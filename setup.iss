@@ -1,38 +1,38 @@
 [Setup]
-AppName=Panicore by StormGamesStudios
+AppName=Side Effects by StormGamesStudios
 AppVersion=1.0.5
-DefaultDirName={userappdata}\StormGamesStudios\NewGameDir\Panicore
+DefaultDirName={userappdata}\StormGamesStudios\NewGameDir\SideEffects
 DefaultGroupName=StormGamesStudios
-OutputDir=C:\Users\melio\Documents\GitHub\panicore\output
-OutputBaseFilename=Panicore_Launcher_Installer
+OutputDir=C:\Users\melio\Documents\GitHub\side-effects-game\output
+OutputBaseFilename=SideEffects_Launcher_Installer
 Compression=lzma
 SolidCompression=yes
 AppCopyright=Copyright © 2025 StormGamesStudios. All rights reserved.
 VersionInfoCompany=StormGamesStudios
 AppPublisher=StormGamesStudios
-SetupIconFile=panicore.ico
+SetupIconFile=sideeffects.ico
 VersionInfoVersion=1.0.5.0
 DisableProgramGroupPage=yes
 ; Habilitar selección de carpeta
 DisableDirPage=yes
 
 [Files]
-Source: "C:\Users\melio\Documents\GitHub\panicore\dist\installer_updater.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "C:\Users\melio\Documents\GitHub\panicore\panicore.ico"; DestDir: "{app}"; Flags: ignoreversion
-Source: "C:\Users\melio\Documents\GitHub\panicore\panicore.png"; DestDir: "{app}"; Flags: ignoreversion
+Source: "C:\Users\melio\Documents\GitHub\side-effects-game\dist\installer_updater.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "C:\Users\melio\Documents\GitHub\side-effects-game\sideeffects.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "C:\Users\melio\Documents\GitHub\side-effects-game\sideeffects.png"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{commonprograms}\StormGamesStudios\Panicore"; Filename: "{app}\installer_updater.exe"; IconFilename: "{app}\panicore.ico"; Comment: "Lanzador de Panicore"; WorkingDir: "{app}"
-Name: "{commonprograms}\StormGamesStudios\Desinstalar Panicore"; Filename: "{uninstallexe}"; IconFilename: "{app}\panicore.ico"; Comment: "Desinstalar Panicore"
+Name: "{commonprograms}\StormGamesStudios\Side Effects"; Filename: "{app}\installer_updater.exe"; IconFilename: "{app}\sideeffects.ico"; Comment: "Lanzador de Side Effects"; WorkingDir: "{app}"
+Name: "{commonprograms}\StormGamesStudios\Desinstalar Side Effects"; Filename: "{uninstallexe}"; IconFilename: "{app}\sideeffects.ico"; Comment: "Desinstalar Side Effects"
 
 [Registry]
-Root: HKCU; Subkey: "Software\Panicore"; ValueType: string; ValueName: "Install_Dir"; ValueData: "{app}"
+Root: HKCU; Subkey: "Software\Side Effects"; ValueType: string; ValueName: "Install_Dir"; ValueData: "{app}"
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
 
 [Run]
-Filename: "{app}\installer_updater.exe"; Description: "Ejecutar Panicore"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\installer_updater.exe"; Description: "Ejecutar Side Effects"; Flags: nowait postinstall skipifsilent
 
 [Code]
 function IsDirectoryEmpty(DirPath: String): Boolean;
@@ -112,7 +112,7 @@ begin
   // Cierra el actualizador y el launcher si están abiertos
   Exec('taskkill', '/F /IM installer_updater.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Exec('taskkill', '/F /IM win_launcher.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  Exec('taskkill', '/F /IM "Panicore.exe"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Exec('taskkill', '/F /IM "Side Effects.exe"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Exec('taskkill', '/F /IM ""', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
 end;
 
